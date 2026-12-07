@@ -5,7 +5,8 @@
 
 .practice-box{display:none;margin:15px 0}.practicing .practice-box{display:block}.practice-box label{display:block;font-size:14px;font-weight:700}.practice-box textarea{font:16px/1.65 Georgia,serif;width:100%;padding:12px;border:1px solid #a7b9a6;border-radius:8px;resize:vertical;background:#fff}.practice-actions{display:flex;gap:10px;flex-wrap:wrap}.practice-feedback{background:#eef3ea;padding:15px;margin:14px 0;border-radius:8px}.practice-feedback li{margin:9px 0;font-size:14px}.practice-feedback textarea{width:100%}@media print{.practice-box{display:none!important}}
 .saved-response{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f4ef;border-radius:6px}.draft-status{min-height:22px}article{scroll-margin-top:20px}
-.saved-response{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f4ef;border-radius:6px}.draft-status{min-height:22px}article{scroll-margin-top:20px}</style></head><body><aside id="sidebar"><div class="brand">COMM7030</div><p class="sidebar-title">期末复习手册</p><a href="#exam" data-panel="exam">考试要求</a><a href="#definitions" data-panel="definitions">名词解释 72 题</a><a href="#core" data-panel="core">核心简答 10 题</a><a href="#weeks" data-panel="weeks">逐周问答与客座课</a><a href="#readings" data-panel="readings">Reading 补充</a><a href="#essay" data-panel="essay">内容分析训练</a><a href="#terms" data-panel="terms">术语速查</a><a href="#index" data-panel="index">课件逐页索引</a></aside><main><header class="top"><div><span class="eyebrow">COMM7030 PERSPECTIVES ON MEDIA AND SOCIETY</span><h1>7030 final exam</h1></div><span class="download">Word 练习册请从聊天附件下载</span></header>
+.saved-response{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f2f4ef;border-radius:6px}.draft-status{min-height:22px}article{scroll-margin-top:20px}
+.recall-box{margin:15px 0;border:1px solid #d4dfce;border-radius:8px;padding:12px;background:#f4f7ef}.recall-box>summary{color:#345b40;font-size:14px}.recall-box[open]>summary{margin-bottom:12px}.recall-box label{display:block;font-size:14px;margin-bottom:6px}.recall-box textarea{width:100%;font:16px/1.7 Georgia,serif;padding:12px;border:1px solid #a7b9a6;border-radius:7px;resize:vertical;background:#fff}.practicing .recall-box{display:none}article.recalling>details.answer:not([open]){display:none}@media print{.recall-box{display:none!important}}</style></head><body><aside id="sidebar"><div class="brand">COMM7030</div><p class="sidebar-title">期末复习手册</p><a href="#exam" data-panel="exam">考试要求</a><a href="#definitions" data-panel="definitions">名词解释 72 题</a><a href="#core" data-panel="core">核心简答 10 题</a><a href="#weeks" data-panel="weeks">逐周问答与客座课</a><a href="#readings" data-panel="readings">Reading 补充</a><a href="#essay" data-panel="essay">内容分析训练</a><a href="#terms" data-panel="terms">术语速查</a><a href="#index" data-panel="index">课件逐页索引</a></aside><main><header class="top"><div><span class="eyebrow">COMM7030 PERSPECTIVES ON MEDIA AND SOCIETY</span><h1>7030 final exam</h1></div><span class="download">Word 练习册请从聊天附件下载</span></header>
 <p class="source">公开版列出原课件名称与 PDF 页码。原始课件与论文保存在你的本地资料文件夹，可按页码回查；Word 练习册请使用聊天中的下载链接。</p><div class="controls"><label>查找本节 <input id="search" type="search" placeholder="输入概念、英文或题号"></label><label>语言 <select id="language"><option value="both">中英双语</option><option value="en">仅英语答案</option></select></label><button id="expand">展开本节答案</button><button id="collapse">收起答案</button></div><p class="source">练习模式支持本地保存英文草稿与保守的规则反馈。需要深入语义判断时，复制题目、答案和出处到 ChatGPT 批改。切换阅读模式可查看参考答案。</p><p id="result" role="status"></p><section id="panel-exam" class="panel"><h2 id="exam">考试要求与复习优先级</h2>
 <span title="原始 PDF 保存在本地复习资料文件夹；本网页仅列来源与页码。">2026 Exam References.pdf · PDF p. 1</span>
 <p class="zh">闭卷英文笔试。Part 1 五选二，每题至少 150 个英文词，每题 25 分。Part 2 内容分析，至少 400 个英文词，共 50 分。全部课堂与指定阅读均在范围。下面 A 级为老师明确列出的十项理论，B 级为理解与应用支撑，C 级为案例与历史细节。优先级为编者安排，不能据此排除考点。</p><p class="en">Closed-book English exam. Part 1 requires two of five short answers, at least 150 words each, for 25 marks each. Part 2 requires a content-analysis essay of at least 400 words for 50 marks. All class materials and assigned readings are in scope. A marks the ten explicitly listed theories, B supporting knowledge, and C contextual detail. These are study priorities rather than exclusions.</p>
@@ -1183,8 +1184,8 @@ document.querySelectorAll('[data-panel]').forEach(a=>a.onclick=e=>{e.preventDefa
 document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView();});
 search.oninput=filter;
 document.querySelector('#language').onchange=e=>document.body.classList.toggle('english',e.target.value==='en');
-document.querySelector('#expand').onclick=()=>document.querySelector('#panel-'+current).querySelectorAll('details').forEach(d=>d.open=true);
-document.querySelector('#collapse').onclick=()=>document.querySelector('#panel-'+current).querySelectorAll('details').forEach(d=>d.open=false);
+document.querySelector('#expand').onclick=()=>document.querySelector('#panel-'+current).querySelectorAll('details:not(.recall-box)').forEach(d=>d.open=true);
+document.querySelector('#collapse').onclick=()=>document.querySelector('#panel-'+current).querySelectorAll('details:not(.recall-box)').forEach(d=>d.open=false);
 show(location.hash.slice(1));
 </script><script>// Local formative review is deliberately conservative about meaning.
 const semanticRules = [
@@ -1383,6 +1384,71 @@ for(const article of practiceCards){
 }
 renderNotebook();
 if(location.hash==='#notebook')show('notebook');
+</script><script id="recall-script">// Recall writing is independent of practice mode and shares its saved draft.
+const recallRegistry=[];
+for(const article of practiceCards){
+ const practiceInput=article.querySelector('.practice-box textarea');
+ const answer=article.querySelector('details.answer');
+ const details=document.createElement('details');details.className='recall-box';
+ const summary=document.createElement('summary');summary.textContent='展开默写输入框 / Write from memory';
+ const label=document.createElement('label');
+ const input=document.createElement('textarea');
+ input.id='recall-'+article.id;input.rows=6;input.spellcheck=true;
+ input.placeholder='Write what you remember in English. Reveal the reference answer whenever needed.';
+ input.value=practiceInput.value;
+ label.htmlFor=input.id;label.textContent='凭记忆用英文作答 / Recall your answer in English';
+ const counter=document.createElement('p');counter.className='source';
+ const status=document.createElement('p');status.className='source';status.setAttribute('aria-live','polite');
+ const peek=document.createElement('button');peek.type='button';
+ const actions=document.createElement('div');actions.className='practice-actions';
+ const save=document.createElement('button');save.type='button';save.textContent='保存 / Save';
+ const clear=document.createElement('button');clear.type='button';clear.textContent='清除 / Clear';
+ const isEnglish=()=>document.body.classList.contains('english');
+ function refreshPeek(){
+  peek.textContent=answer.open?'收起参考答案，继续默写 / Hide reference and keep writing':'想不起来？查看参考答案 / Reveal reference answer';
+ }
+ function refreshCount(){counter.textContent=wordCount(input.value)+' words';}
+ function syncToPractice(){
+  practiceInput.value=input.value;
+  practiceInput.dispatchEvent(new Event('input',{bubbles:true}));
+  refreshCount();
+ }
+ input.addEventListener('input',()=>{syncToPractice();status.textContent='草稿自动保存 / Draft autosaved';});
+ practiceInput.addEventListener('input',()=>{input.value=practiceInput.value;refreshCount();});
+ save.onclick=()=>{
+  try{
+   localStorage.setItem('comm7030-written-'+article.id,input.value);
+   syncToPractice();status.textContent='草稿已保存 / Draft saved';
+  }catch{status.textContent='无法保存，请复制答案备份 / Unable to save; copy your answer';}
+ };
+ clear.onclick=()=>{
+  if(!input.value)return;
+  const message=isEnglish()?'Clear this draft? Your notebook snapshot is kept.':'清除这道题的默写草稿？错题本中的记录会保留。';
+  if(!confirm(message))return;
+  try{localStorage.removeItem('comm7030-written-'+article.id);}
+  catch{status.textContent='无法清除已保存草稿 / Unable to clear the saved draft';return;}
+  input.value='';syncToPractice();status.textContent='草稿已清除 / Draft cleared';
+ };
+ peek.onclick=()=>{answer.open=!answer.open;refreshPeek();};
+ answer.addEventListener('toggle',refreshPeek);
+ details.addEventListener('toggle',()=>{
+  if(details.open){
+   article.classList.add('recalling');
+   answer.open=false;refreshPeek();input.value=practiceInput.value;refreshCount();
+  }else{
+   article.classList.remove('recalling');answer.open=false;refreshPeek();
+  }
+ });
+ actions.append(save,clear,peek);details.append(summary,label,input,counter,actions,status);
+ article.insertBefore(details,answer);
+ refreshCount();refreshPeek();recallRegistry.push({article,details,answer,input});
+}
+// Expanding answers is an explicit request to reveal references.
+document.querySelector('#expand').addEventListener('click',()=>{
+ for(const item of recallRegistry){
+  if(item.details.open&&item.article.closest('.panel').id==='panel-'+current)item.answer.open=true;
+ }
+});
 </script><script id="full-language-script">const englishText = {
 '期末复习手册':'Final exam study guide','考试要求':'Exam requirements','名词解释 72 题':'Definitions — 72 questions','核心简答 10 题':'Core short answers — 10 questions','逐周问答与客座课':'Weekly review and guest lecture','Reading 补充':'Reading connections','内容分析训练':'Content analysis practice','术语速查':'Terminology','课件逐页索引':'Slide index',
 'Word 练习册请从聊天附件下载':'Download the Word workbook from the chat attachment',
