@@ -1360,7 +1360,7 @@ for(const article of practiceCards){
  const clearButton=document.createElement('button');clearButton.type='button';clearButton.textContent='清除 / Clear';
  clearButton.onclick=()=>{
   if(!input.value)return;
-  if(!window.confirm('清除本题输入框和已保存草稿？错题本中的记录另行保留。 / Clear this draft? The notebook snapshot will remain available.'))return;
+  if(!window.confirm(document.body.classList.contains('english')?'Clear this draft? The notebook snapshot will remain available.':'清除本题输入框和已保存草稿？错题本中的记录另行保留。'))return;
   try{localStorage.removeItem('comm7030-written-'+article.id);}catch{status.textContent='已保存草稿无法清除，请稍后重试。 / Saved draft could not be cleared.';return;}
   input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));
   const feedback=article.querySelector('.practice-feedback');feedback.hidden=true;feedback.replaceChildren();
@@ -1383,4 +1383,126 @@ for(const article of practiceCards){
 }
 renderNotebook();
 if(location.hash==='#notebook')show('notebook');
+</script><script id="full-language-script">const englishText = {
+'期末复习手册':'Final exam study guide','考试要求':'Exam requirements','名词解释 72 题':'Definitions — 72 questions','核心简答 10 题':'Core short answers — 10 questions','逐周问答与客座课':'Weekly review and guest lecture','Reading 补充':'Reading connections','内容分析训练':'Content analysis practice','术语速查':'Terminology','课件逐页索引':'Slide index',
+'Word 练习册请从聊天附件下载':'Download the Word workbook from the chat attachment',
+'公开版列出原课件名称与 PDF 页码。原始课件与论文保存在你的本地资料文件夹，可按页码回查；Word 练习册请使用聊天中的下载链接。':'This public version lists source names and PDF pages. Consult the original files in your local study folder. Download the Word workbook from the chat.',
+'查找本节':'Search this section','语言':'Language','中英双语':'Bilingual','仅英语答案':'English only','纯英语':'English only','展开本节答案':'Expand answers','收起答案':'Collapse answers',
+'练习模式支持本地保存英文草稿与保守的规则反馈。需要深入语义判断时，复制题目、答案和出处到 ChatGPT 批改。切换阅读模式可查看参考答案。':'Practice mode saves drafts locally and provides conservative rule-based feedback. Copy the question, answer, and reference to ChatGPT for detailed review. Switch to reading mode to see reference answers.',
+'考试要求与复习优先级':'Exam requirements and study priorities',
+'Week 1–6、8–12 的 11 份周课件已纳入。已补入文件名为 view.php 的 Vincent Huang《Digital Intimacy》客座讲稿，共 18 页。Week 7 PDF 与独立的 Week 9 当代艺术客座讲稿尚未在文件夹找到。图像型材料的文字抽取可能不完整，逐页索引保留原 PDF 链接供核图。页码统一为阅读器 PDF 页码，封面计第 1 页。浏览器通常支持 #page；若未定位，按所标页码手动跳转。':'The guide includes eleven decks for Weeks 1–6 and 8–12, plus Vincent Huang’s 18-page Digital Intimacy guest lecture. No Week 7 deck or separate Week 9 guest deck was found. Image-based slides may have incomplete extracted text. PDF pages count from the cover as page 1.',
+'答题顺序建议：定义理论 → 解释机制和关键术语 → 给具体例子 → 把例子细节逐一对应机制 → 用一句话限定结论。核心英文答案均检查达到 150 词；逐周条目是提纲，不能单独当作足字数的考试答案。':'Suggested structure: define the theory, explain its mechanism, give an example, connect the details to the mechanism, and state the limits of your conclusion. Core answers meet the 150-word requirement. Weekly outlines need expansion for the exam.',
+'先学概念 名词解释题':'Learn the concepts — Definitions',
+'术语说明：ghosting、breadcrumbing 和 orbiting 保留英文，中文为释义性译名。Hyperpersonal model 采用“超人际传播模型”，并附国内文献所用的“超个人模型”便于对照。':'Ghosting, breadcrumbing, orbiting, and the hyperpersonal model retain their original English terms. Chinese equivalents are provided in bilingual mode.',
+'中文参考':'Chinese terminology references',
+'《组织中的虚拟情绪表达研究述评与展望》':'Review of virtual emotional expression in organizations',
+'《20世纪西方人际传播研究的理论版图》':'The theoretical landscape of twentieth-century Western interpersonal communication research',
+'A级 10 项核心理论问答':'Priority A — Ten core theory questions',
+'理论与课堂例子的依据：':'Theory and lecture example sources: ',
+'逐周知识问答与复习层次':'Weekly questions and study priorities',
+'客座讲稿 Digital Intimacy 补充问答':'Digital Intimacy guest lecture questions','客座讲稿 Digital Intimacy':'Digital Intimacy guest lecture',
+'指定阅读的辅助作用与出处':'Assigned readings and sources',
+'阅读用于深化理论与补充证据。下面依正文页码与标题定位，避免把文件名中的年份或页码误当成出版资料。两份扫描材料保留原文核读入口。':'Readings deepen the theories and add evidence. References use PDF page numbers and article titles. Check publication details inside each file. Two scanned readings require direct visual reading.',
+'Part 2 内容分析训练':'Part 2 — Content analysis practice',
+'老师的 content analysis 可用理论导向的文本分析作答。若题目要求编码或量化，先界定分析单位、类别和样本，再结合理论解释。以下为自拟材料示范，不是预测原题。':'For content analysis, apply theories to specific textual evidence. If coding or quantification is required, define units, categories, and samples first. The following fictional exercise illustrates an approach.',
+'中文对应解释':'Chinese explanation','理论出处':'Theory sources','。材料及应用分析为自拟。':'. The stimulus and applied analysis were written for practice.',
+'术语与英文表达':'Terminology and useful English expressions','中文及复习提示':'Meaning and study note',
+'能动性，分析谁可以行动或决定':'Agency — who can act or decide',
+'再现，既包括谁出现，也包括如何被塑造':'Representation — who appears and how they are portrayed',
+'操演性，强调规范下反复实践':'Performativity — repeated practices within norms',
+'霸权，强调文化领导与同意':'Hegemony — cultural leadership and consent',
+'政治平行性，媒体与政治分野的关联':'Political parallelism — links between media and political divisions',
+'民主法团主义，媒介体制模式':'Democratic corporatism — a media system model',
+'受众商品，商品化的受众及注意力':'Audience commodity — commodified audiences and attention',
+'能指／所指，形式／概念':'Signifier and signified — form and concept',
+'错误信息／蓄意虚假信息，按意图区分':'Misinformation and disinformation — distinguished by intent',
+'媒介化／媒介中介，前者关注制度逐渐适应媒介逻辑':'Mediatization and mediation — mediatization concerns institutions adapting to media logic',
+'适度公正，按议题给予重要观点适当权重':'Due impartiality — giving significant viewpoints appropriate weight',
+'译法参考，保留课程英文术语便于对照。国内文献存在不同译名，优先在同一答案中保持一致。':'References support the Chinese terminology. English course terms are retained. Where translations vary, use terms consistently.',
+'《社会》性别操演理论研究':'Gender performativity study, Chinese Journal of Sociology',
+'华中科技大学《比较媒介体制》中文目录':'Chinese edition contents of Comparing Media Systems, HUST',
+'武汉大学受众商品论研究':'Audience commodity research, Wuhan University',
+'联合国中文错误与虚假信息释义':'United Nations definitions of misinformation and disinformation',
+'逐页知识溯源索引':'Slide-by-slide source index',
+'每页列出标题或可提取的开头及直达链接。它用于回查全部课件，包括正文中的图像、例子和图表。标题过短或无文字的页面请直接打开原页查看。课程行政页和致谢页也保留，避免页码错位。':'The index identifies original slide pages, including figures and examples. Some image-based slides have limited extracted text. Administrative and closing slides retain their original numbering.',
+'错题本':'Review notebook',
+'手动加入需要复习的题目。这里保存加入时的英文答案；在原题重做后，点击“更新错题记录”保存新版答案。规则反馈仅供参考，是否掌握由你确认。':'Add questions you want to revisit. The notebook stores a snapshot of your English answer. After retrying the original question, update the saved answer. Rule-based feedback is advisory; you decide whether the topic is mastered.',
+'已复制，请粘贴到 ChatGPT':'Copied — paste into ChatGPT',
+'当前浏览器无法保存，请复制答案备份。 / Storage unavailable; copy your answer.':'Storage unavailable; copy your answer.',
+'错题记录未能保存，请复制答案备份。':'The notebook could not be saved. Copy your answer as a backup.',
+'移除未能保存，请稍后重试。':'The removal could not be saved. Please try again.',
+'答案含否定表达，请对照下面的逐项依据核对否定范围，系统无法可靠判断复杂否定与反驳。':'Your answer contains negation. Check its scope against the criteria. Local rules cannot reliably interpret complex negation or rebuttals.',
+'此题暂不自动判断概念正误。请对照参考答案检查定义、因果方向和例子；下方可复制完整批改请求。':'This topic has no automatic concept verdict. Compare the definition, causal direction, and example with the reference. You can copy a detailed review request.',
+'孤立恐惧是该理论的关键机制，请重新检查。':'Fear of isolation is a key mechanism. Please review this claim.',
+'能指是形式，概念对应所指。':'The signifier is the form; the signified is the concept.',
+'所指是关联的概念，请检查是否颠倒。':'The signified is the associated concept. Check whether the terms are reversed.',
+'正反馈放大变化；若你在解释负反馈，请明确写出对照关系。':'Positive feedback amplifies change. If discussing negative feedback, make the contrast explicit.',
+'措辞不必照抄。上述结果是本地规则检查，无法确认例子真实性、复杂论证或语法语义；相关词出现也不证明整句正确。':'Paraphrases are welcome. Local rules cannot verify examples, complex arguments, grammar, or full meaning. Relevant words alone do not establish correctness.'
+};
+function englishOnly(value){
+ const text=value.trim();
+ if(!/[\u3400-\u9fff]/.test(text))return value;
+ if(englishText[text])return englishText[text];
+ if(/^当前 \d+ 词/.test(text))return text.replace(/^当前 (\d+) 词；本题练习目标至少 (\d+) 词。.*/, 'Your answer has $1 words; the target is at least $2. Add explanation, an example, and analysis.');
+ if(/^错题本 \(/.test(text))return 'Review notebook '+text.match(/\(.*\)/)[0];
+ if(/，范围 pp\./.test(text))return text.replace('，范围','; range').replace('。例子的推演及限制说明为本复习资料的分析。','. Application and limitations were written for this study guide.');
+ if(/对应范围/.test(text))return text.replace('对应范围','Source range');
+ if(/^优先掌握/.test(text))return text.replace('优先掌握','Priority');
+ if(/English.*words/.test(text))return text.replace(/^[\s\S]*?(English)/,'$1');
+ if(/英文范文/.test(text))return text.replace('英文范文','Model answer');
+ if(/核对信息/.test(text))return 'Guide contents: 72 definitions, 10 core answers, 33 weekly questions, 3 guest questions, 13 reading connections, one model essay, and source indexes.';
+ if(text.startsWith('可能存在概念冲突 / Possible contradiction — '))return 'Possible contradiction — '+(englishText[text.split(' — ')[1]]||'Review the reference definition.');
+ if(text.includes(' · ')){const last=text.split(' · ').at(-1);if(/[A-Za-z]/.test(last)&&!/[\u3400-\u9fff]/.test(last))return last;}
+ if(text.includes(' / ')){
+  let en=text.slice(text.lastIndexOf(' / ')+3);
+  const number=text.match(/^(N\d+|A\d+|W\d+|G\d+)/);
+  if(number&&!en.startsWith(number[0]))en=number[0]+' '+en;
+  en=en.replace(/— [\u3400-\u9fff、]+ \(([^)]+)\)/g,'— $1');
+  en=en.replace(/目标至少 (\d+)/g,'Target: at least $1');
+  if(!/[\u3400-\u9fff]/.test(en))return en;
+ }
+ if(/Digital Intimacy/.test(text))return text.replace('客座讲稿','guest lecture').replace(/\d+ 页/,m=>m.replace('页','pages'));
+ if(/PDF p/.test(text))return 'Source · '+(text.match(/Week \d+/)?.[0]||'Lecture PDF')+' · '+text.match(/PDF pp?\.[\s\S]*/)[0];
+ if(/^Week \d+ · \d+ 页/.test(text))return text.replace('页','pages');
+ if(/原页案例/.test(text))return 'Original slide';
+ if(/图像或图表页/.test(text))return 'Image or chart';
+ if(/保存时间/.test(text))return text.replace('保存时间 / ','');
+ if(/\d+ 道相关题目/.test(text))return text.match(/\d+/)[0]+' matching questions';
+ return '';
+}
+const languageOriginals=new WeakMap();
+function applyPageLanguage(){
+ const english=document.body.classList.contains('english');
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()){
+  const n=walker.currentNode;
+  if(!n.parentElement?.closest('script,style,textarea')&&!n.parentElement?.closest('.saved-response'))nodes.push(n);
+ }
+ for(const n of nodes){
+  const last=languageOriginals.get(n);
+  if(!last||n.nodeValue!==last.rendered)languageOriginals.set(n,{original:n.nodeValue,rendered:n.nodeValue});
+  const record=languageOriginals.get(n);
+  const result=english?englishOnly(record.original):record.original;
+  if(n.nodeValue!==result)n.nodeValue=result;
+  record.rendered=result;
+ }
+ const input=document.querySelector('#search');
+ input.placeholder=english?'Search a concept, term, or question number':'输入概念、英文或题号';
+ document.documentElement.lang=english?'en':'zh-Hans';
+ if(document.title.includes('7030 final exam'))document.title='7030 final exam';else document.title=english?'COMM7030 Final Exam Review':'COMM7030 期末复习';
+ const selected=document.querySelector('#language option[value="en"]');
+ selected.textContent=english?'English only':'纯英语';
+ try{localStorage.setItem('comm7030-language',english?'en':'both');}catch{}
+}
+let languageQueued=false;
+const languageObserver=new MutationObserver(()=>{
+ if(languageQueued)return;
+ languageQueued=true;
+ queueMicrotask(()=>{languageObserver.disconnect();applyPageLanguage();languageQueued=false;observeLanguage();});
+});
+function observeLanguage(){languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});}
+document.querySelector('#language').addEventListener('change',()=>{languageObserver.disconnect();applyPageLanguage();observeLanguage();});
+try{if(localStorage.getItem('comm7030-language')==='en'){document.body.classList.add('english');document.querySelector('#language').value='en';}}catch{}
+applyPageLanguage();observeLanguage();
 </script></body></html>
