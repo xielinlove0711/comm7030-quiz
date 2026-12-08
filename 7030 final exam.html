@@ -45,6 +45,9 @@ body.english .study-points.zh,body.english li.zh{display:none!important}
 .answer ol.numbered-points>li,.formatted-source ol.numbered-points>li{list-style:decimal;margin:8px 0;padding-left:2px;font-weight:400}
 </style><style id="merged-concept-layout">.answer .merged-concept{margin:16px 0 22px}.answer .merged-concept>h4{font-size:15px;line-height:1.7;font-weight:400;margin:0 0 8px}.answer .merged-concept+.merged-concept{border-top:1px solid #e6eae2;padding-top:16px}</style><style id="technology-view-hierarchy">.answer .theory-branch{margin:24px 0 32px}.answer .theory-branch>h4{font-size:16px;font-weight:600;border-bottom:1px solid #dfe5dc;padding-bottom:8px;margin:20px 0 14px}.answer .theory-branch>h5{font-size:15px;font-weight:400;line-height:1.8;margin:24px 0 10px}.answer .theory-branch .full-source-page{margin:16px 0 24px}</style><style id="reference-editor-style">
 .answer-edit-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 22px;padding-bottom:12px;border-bottom:1px solid #e2e7de}.answer-edit-toolbar button{font-size:13px}.answer-edit-toolbar [hidden]{display:none!important}.answer-edit-status{font-size:12px;color:#5d705d}.reference-body.is-editing [contenteditable]{outline:1px dashed #8fa88a;outline-offset:4px;border-radius:2px;min-height:1.6em;white-space:pre-wrap!important}.reference-body.is-editing [contenteditable]:focus{outline:2px solid #587c50;background:#f6faf2}.reference-body [data-reference-node]{white-space:pre-wrap}.practicing .answer-edit-toolbar{display:none}@media print{.answer-edit-toolbar{display:none!important}.reference-body.is-editing [contenteditable]{outline:none;background:none}}
+</style><style id="empty-reference-items-style">
+.reference-body:not(.is-editing) .reference-empty{display:none!important}
+body.english .reference-body:not(.is-editing) .reference-empty-en{display:none!important}
 </style></head><body><aside id="sidebar"><div class="brand">COMM7030</div><p class="sidebar-title">期末复习手册</p><a href="#exam" data-panel="exam">考试要求</a><a href="#definitions" data-panel="definitions">名词解释 72 / Definitions — 72 questions</a><a href="#core" data-panel="core">核心简答 10 题</a><a href="#weeks" data-panel="weeks">逐周问答与客座课</a><a href="#readings" data-panel="readings">Reading 补充</a><a href="#essay" data-panel="essay">内容分析训练</a><a href="#terms" data-panel="terms">术语速查</a><a href="#index" data-panel="index">课件逐页索引</a></aside><main><header class="top"><div><span class="eyebrow">COMM7030 PERSPECTIVES ON MEDIA AND SOCIETY</span><h1>7030 final exam</h1></div><span>Word 练习册使用本地版本 / Use the local Word workbook</span></header>
 <div class="controls"><label>查找本节 <input id="search" type="search" placeholder="输入概念、英文或题号"></label><label>语言 <select id="language"><option value="both">中英双语</option><option value="en">仅英语答案</option></select></label><button id="expand">展开本节答案</button><button id="collapse">收起答案</button></div><p id="result" role="status"></p><section id="panel-exam" class="panel"><h2 id="exam">考试要求与复习优先级</h2>
 <a href="pdfs/2026%20Exam%20References.pdf#page=1" target="_blank">2026 Exam References.pdf · PDF p. 1</a>
@@ -612,11 +615,28 @@ document.querySelector('#expand').addEventListener('click',()=>{
   toolbar.append(edit,save,cancel,restore,status);summary.after(toolbar);
   let dirty=new Set(),snapshot=new Map(),editing=false;
   const control=document.querySelector('#language');
+  function textWithoutChinese(node){
+   if(node.nodeType===3||node.nodeType===4)return node.textContent||'';
+   if(node.classList?.contains('zh'))return '';
+   if(!node.childNodes.length)return node.textContent||'';
+   return [...node.childNodes].map(textWithoutChinese).join('');
+  }
+  function blank(text){return !text.replace(/[\s\u00a0\u200b-\u200d\ufeff]/g,'');}
+  function refreshEmptyItems(){
+   for(const node of body.querySelectorAll('li,ul,ol')){
+    node.classList.remove('reference-empty');node.classList.remove('reference-empty-en');
+    if(node.querySelector('a,button,iframe,img,svg,video,audio,math'))continue;
+    if(blank(node.textContent))node.classList.add('reference-empty');
+    else if(blank(textWithoutChinese(node)))node.classList.add('reference-empty-en');
+   }
+  }
+  refreshEmptyItems();
+  if(control)control.addEventListener('change',()=>queueMicrotask(refreshEmptyItems));
   function stop(){
    for(const node of nodes.values()){node.removeAttribute('contenteditable');node.removeAttribute('role');node.removeAttribute('tabindex');node.removeAttribute('aria-label');}
    editing=false;body.classList.remove('is-editing');save.hidden=cancel.hidden=true;edit.hidden=false;
    restore.hidden=!Object.keys(saved).some(id=>nodes.has(id));if(control)control.disabled=false;if(active===article)active=null;
-   dirty.clear();language();
+   dirty.clear();language();refreshEmptyItems();
   }
   edit.onclick=()=>{
    if(active&&active!==article){status.textContent=say('请先保存或取消另一道题的修改。','Save or cancel the other answer first.');return;}
