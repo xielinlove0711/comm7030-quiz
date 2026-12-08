@@ -43,7 +43,9 @@ body.english .study-points.zh,body.english li.zh{display:none!important}
 .answer .numbered-group{list-style:none;margin:0;padding:0}
 .answer ol.numbered-points,.formatted-source ol.numbered-points{list-style:decimal outside;margin:8px 0 16px;padding-left:28px}
 .answer ol.numbered-points>li,.formatted-source ol.numbered-points>li{list-style:decimal;margin:8px 0;padding-left:2px;font-weight:400}
-</style><style id="merged-concept-layout">.answer .merged-concept{margin:16px 0 22px}.answer .merged-concept>h4{font-size:15px;line-height:1.7;font-weight:400;margin:0 0 8px}.answer .merged-concept+.merged-concept{border-top:1px solid #e6eae2;padding-top:16px}</style><style id="technology-view-hierarchy">.answer .theory-branch{margin:24px 0 32px}.answer .theory-branch>h4{font-size:16px;font-weight:600;border-bottom:1px solid #dfe5dc;padding-bottom:8px;margin:20px 0 14px}.answer .theory-branch>h5{font-size:15px;font-weight:400;line-height:1.8;margin:24px 0 10px}.answer .theory-branch .full-source-page{margin:16px 0 24px}</style></head><body><aside id="sidebar"><div class="brand">COMM7030</div><p class="sidebar-title">期末复习手册</p><a href="#exam" data-panel="exam">考试要求</a><a href="#definitions" data-panel="definitions">名词解释 72 / Definitions — 72 questions</a><a href="#core" data-panel="core">核心简答 10 题</a><a href="#weeks" data-panel="weeks">逐周问答与客座课</a><a href="#readings" data-panel="readings">Reading 补充</a><a href="#essay" data-panel="essay">内容分析训练</a><a href="#terms" data-panel="terms">术语速查</a><a href="#index" data-panel="index">课件逐页索引</a></aside><main><header class="top"><div><span class="eyebrow">COMM7030 PERSPECTIVES ON MEDIA AND SOCIETY</span><h1>7030 final exam</h1></div><span>Word 练习册使用本地版本 / Use the local Word workbook</span></header>
+</style><style id="merged-concept-layout">.answer .merged-concept{margin:16px 0 22px}.answer .merged-concept>h4{font-size:15px;line-height:1.7;font-weight:400;margin:0 0 8px}.answer .merged-concept+.merged-concept{border-top:1px solid #e6eae2;padding-top:16px}</style><style id="technology-view-hierarchy">.answer .theory-branch{margin:24px 0 32px}.answer .theory-branch>h4{font-size:16px;font-weight:600;border-bottom:1px solid #dfe5dc;padding-bottom:8px;margin:20px 0 14px}.answer .theory-branch>h5{font-size:15px;font-weight:400;line-height:1.8;margin:24px 0 10px}.answer .theory-branch .full-source-page{margin:16px 0 24px}</style><style id="reference-editor-style">
+.answer-edit-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 22px;padding-bottom:12px;border-bottom:1px solid #e2e7de}.answer-edit-toolbar button{font-size:13px}.answer-edit-toolbar [hidden]{display:none!important}.answer-edit-status{font-size:12px;color:#5d705d}.reference-body.is-editing [contenteditable]{outline:1px dashed #8fa88a;outline-offset:4px;border-radius:2px;min-height:1.6em;white-space:pre-wrap!important}.reference-body.is-editing [contenteditable]:focus{outline:2px solid #587c50;background:#f6faf2}.reference-body [data-reference-node]{white-space:pre-wrap}.practicing .answer-edit-toolbar{display:none}@media print{.answer-edit-toolbar{display:none!important}.reference-body.is-editing [contenteditable]{outline:none;background:none}}
+</style></head><body><aside id="sidebar"><div class="brand">COMM7030</div><p class="sidebar-title">期末复习手册</p><a href="#exam" data-panel="exam">考试要求</a><a href="#definitions" data-panel="definitions">名词解释 72 / Definitions — 72 questions</a><a href="#core" data-panel="core">核心简答 10 题</a><a href="#weeks" data-panel="weeks">逐周问答与客座课</a><a href="#readings" data-panel="readings">Reading 补充</a><a href="#essay" data-panel="essay">内容分析训练</a><a href="#terms" data-panel="terms">术语速查</a><a href="#index" data-panel="index">课件逐页索引</a></aside><main><header class="top"><div><span class="eyebrow">COMM7030 PERSPECTIVES ON MEDIA AND SOCIETY</span><h1>7030 final exam</h1></div><span>Word 练习册使用本地版本 / Use the local Word workbook</span></header>
 <div class="controls"><label>查找本节 <input id="search" type="search" placeholder="输入概念、英文或题号"></label><label>语言 <select id="language"><option value="both">中英双语</option><option value="en">仅英语答案</option></select></label><button id="expand">展开本节答案</button><button id="collapse">收起答案</button></div><p id="result" role="status"></p><section id="panel-exam" class="panel"><h2 id="exam">考试要求与复习优先级</h2>
 <a href="pdfs/2026%20Exam%20References.pdf#page=1" target="_blank">2026 Exam References.pdf · PDF p. 1</a>
 <p class="zh">闭卷英文笔试。Part 1 五选二，每题至少 150 个英文词，每题 25 分。Part 2 内容分析，至少 400 个英文词，共 50 分。全部课堂与指定阅读均在范围。下面 A 级为老师明确列出的十项理论，B 级为理解与应用支撑，C 级为案例与历史细节。优先级为编者安排，不能据此排除考点。</p><p class="en">Closed-book English exam. Part 1 requires two of five short answers, at least 150 words each, for 25 marks each. Part 2 requires a content-analysis essay of at least 400 words for 50 marks. All class materials and assigned readings are in scope. A marks the ten explicitly listed theories, B supporting knowledge, and C contextual detail. These are study priorities rather than exclusions.</p>
@@ -565,6 +567,86 @@ document.querySelector('#expand').addEventListener('click',()=>{
   if(item.details.open&&item.article.closest('.panel').id==='panel-'+current)item.answer.open=true;
  }
 });
+</script><script id="reference-answer-editor">// Personal reference-answer editing. Store text only; keep original sources and markup intact.
+(function(){
+ const prefix='comm7030-reference-edits-v1:';
+ const cards=[...document.querySelectorAll('#panel-definitions article,#panel-core article,#panel-weeks article,#panel-readings article,#panel-essay article')];
+ let active=null;
+ function en(){return document.body.classList.contains('english');}
+ function say(zh,english){return en()?english:zh;}
+ function hash(text){let n=2166136261;for(let i=0;i<text.length;i++){n^=text.charCodeAt(i);n=Math.imul(n,16777619);}return (n>>>0).toString(36);}
+ function language(){if(typeof applyPageLanguage==='function'){languageObserver.disconnect();applyPageLanguage();observeLanguage();}}
+ for(const article of cards){
+  const answer=article.querySelector('details.answer');if(!answer)continue;
+  const summary=answer.querySelector(':scope > summary');
+  const body=document.createElement('div');body.className='reference-body';
+  for(const child of [...answer.childNodes])if(child!==summary)body.append(child);
+  answer.append(body);
+  const original=new Map(),nodes=new Map(),occurrences=new Map();
+  const candidates=body.querySelectorAll('p,li,h4,h5,h6');
+  function add(node){
+   if(!node.textContent.trim()||node.closest('.source,.source-meta,.concept-correction')||node.querySelector('a,button,iframe,input,textarea'))return;
+   const text=node.textContent;const stem=hash(node.tagName+'|'+node.className+'|'+text);const occurrence=occurrences.get(stem)||0;occurrences.set(stem,occurrence+1);
+   const id=stem+'-'+occurrence;node.dataset.referenceNode=id;nodes.set(id,node);original.set(id,text);
+  }
+  for(const block of candidates){
+   if(block.querySelector('p,li,h4,h5,h6'))continue;
+   // Keep Chinese and English as independent editing targets in bilingual labels.
+   const spans=block.querySelectorAll(':scope > span.zh,:scope > span.en');
+   if(spans.length){for(const s of spans)if(s.textContent.trim()!=='/')add(s);continue;}
+   const text=block.textContent;const split=text.indexOf(' / ');
+   if(split>=0&&/[\u3400-\u9fff]/.test(text.slice(0,split))&&/[A-Za-z]/.test(text.slice(split+3))&&!block.children.length){
+    const zh=document.createElement('span');zh.className='zh';zh.textContent=text.slice(0,split)+' / ';
+    const english=document.createElement('span');english.className='en';english.textContent=text.slice(split+3);block.replaceChildren(zh,english);add(zh);add(english);
+   }else add(block);
+  }
+  const key=prefix+article.id;let saved={};
+  try{const value=JSON.parse(localStorage.getItem(key)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))saved=value;}catch{}
+  for(const [id,node] of nodes)if(typeof saved[id]==='string')node.textContent=saved[id];
+  const toolbar=document.createElement('div');toolbar.className='answer-edit-toolbar';
+  const edit=document.createElement('button'),save=document.createElement('button'),cancel=document.createElement('button'),restore=document.createElement('button');
+  edit.textContent='编辑答案 / Edit answer';save.textContent='保存答案 / Save answer';cancel.textContent='取消 / Cancel';restore.textContent='恢复原答案 / Restore original';
+  for(const button of [edit,save,cancel,restore])button.type='button';save.hidden=cancel.hidden=true;
+  restore.hidden=!Object.keys(saved).some(id=>nodes.has(id));
+  const status=document.createElement('span');status.className='answer-edit-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  toolbar.append(edit,save,cancel,restore,status);summary.after(toolbar);
+  let dirty=new Set(),snapshot=new Map(),editing=false;
+  const control=document.querySelector('#language');
+  function stop(){
+   for(const node of nodes.values()){node.removeAttribute('contenteditable');node.removeAttribute('role');node.removeAttribute('tabindex');node.removeAttribute('aria-label');}
+   editing=false;body.classList.remove('is-editing');save.hidden=cancel.hidden=true;edit.hidden=false;
+   restore.hidden=!Object.keys(saved).some(id=>nodes.has(id));if(control)control.disabled=false;if(active===article)active=null;
+   dirty.clear();language();
+  }
+  edit.onclick=()=>{
+   if(active&&active!==article){status.textContent=say('请先保存或取消另一道题的修改。','Save or cancel the other answer first.');return;}
+   active=article;editing=true;snapshot=new Map([...nodes].map(([id,node])=>[id,node.textContent]));dirty.clear();
+   body.classList.add('is-editing');edit.hidden=restore.hidden=true;save.hidden=cancel.hidden=false;if(control)control.disabled=true;
+   for(const [id,node] of nodes){
+    // Hidden Chinese text remains untouched when editing in English mode.
+    if(en()&&node.closest('.zh'))continue;
+    node.setAttribute('contenteditable','plaintext-only');node.setAttribute('role','textbox');node.setAttribute('tabindex','0');node.setAttribute('aria-label',say('编辑参考答案文字','Edit reference answer text'));
+   }
+   status.textContent=say('点击正文修改，完成后保存。','Click the answer text to edit, then save.');
+   body.querySelector('[contenteditable]')?.focus({preventScroll:true});
+  };
+  body.addEventListener('input',event=>{if(!editing)return;const node=event.target.closest('[data-reference-node]');if(node){dirty.add(node.dataset.referenceNode);status.textContent=say('有未保存的修改。','Unsaved changes.');}});
+  save.onclick=()=>{
+   const next={...saved};
+   for(const id of dirty){const node=nodes.get(id);const text=node.innerText??node.textContent;if(text===original.get(id))delete next[id];else next[id]=text;}
+   try{if(Object.keys(next).length)localStorage.setItem(key,JSON.stringify(next));else localStorage.removeItem(key);}
+   catch{status.textContent=say('保存失败，请复制修改内容后重试。','Unable to save. Copy your edits before retrying.');return;}
+   saved=next;stop();status.textContent=say('答案已保存到此浏览器。','Answer saved in this browser.');
+  };
+  cancel.onclick=()=>{for(const id of dirty)nodes.get(id).textContent=snapshot.get(id);stop();status.textContent=say('已取消本次修改。','Changes cancelled.');};
+  restore.onclick=()=>{
+   if(!window.confirm(say('恢复这道题的原答案？你的默写草稿和错题记录会保留。','Restore this original answer? Written drafts and notebook records are kept.')))return;
+   try{localStorage.removeItem(key);}catch{status.textContent=say('恢复失败，请重试。','Unable to restore. Try again.');return;}
+   for(const [id,node] of nodes)node.textContent=original.get(id);saved={};stop();status.textContent=say('已恢复原答案。','Original answer restored.');
+  };
+ }
+ window.addEventListener('beforeunload',event=>{if(active){event.preventDefault();event.returnValue='';}});
+})();
 </script><script id="full-language-script">const englishText = {
 '期末复习手册':'Final exam study guide','考试要求':'Exam requirements','名词解释 72 题':'Definitions — 72 questions','核心简答 10 题':'Core short answers — 10 questions','逐周问答与客座课':'Weekly review and guest lecture','Reading 补充':'Reading connections','内容分析训练':'Content analysis practice','术语速查':'Terminology','课件逐页索引':'Slide index',
 'Word 练习册请从聊天附件下载':'Download the Word workbook from the chat attachment',
@@ -659,7 +741,7 @@ function applyPageLanguage(){
  const nodes=[];
  while(walker.nextNode()){
   const n=walker.currentNode;
-  if(!n.parentElement?.closest('script,style,textarea,.verbatim-slide')&&!n.parentElement?.closest('.saved-response'))nodes.push(n);
+  if(!n.parentElement?.closest('script,style,textarea,.verbatim-slide,.reference-body.is-editing')&&!n.parentElement?.closest('.saved-response'))nodes.push(n);
  }
  for(const n of nodes){
   const last=languageOriginals.get(n);
